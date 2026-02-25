@@ -55,7 +55,12 @@ jobs:
           fi
 
       - name: Build macOS app
-        run: npm run build:mac -- --config.extraMetadata.version=${{ steps.vars.outputs.build_version }}
+        run: |
+          npx electron-builder --mac dmg zip \
+            --config.extraMetadata.version=${{ steps.vars.outputs.build_version }} \
+            --config.npmRebuild=false \
+            --config.forceCodeSigning=false \
+            --config.mac.identity=null
 
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
