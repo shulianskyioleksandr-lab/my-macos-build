@@ -31,7 +31,8 @@ jobs:
           cache-dependency-path: Source/package-lock.json
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci || npm install --no-audit --no-fund
 
       - name: Resolve build version
         id: vars
